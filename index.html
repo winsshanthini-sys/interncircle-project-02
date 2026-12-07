@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple to-do list that saves your tasks in the browser.">
+  <title>Taskly – To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>Taskly</h1>
+      <p>Your tasks stay in this browser, even after a refresh.</p>
+    </header>
+
+    <section class="card" aria-label="Task manager">
+      <form id="task-form" class="add-form" novalidate>
+        <label for="task-input" class="visually-hidden">New task</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="What needs doing?" autocomplete="off">
+        <button type="submit" class="btn btn--primary">Add task</button>
+      </form>
+      <p id="form-message" class="message" role="status" aria-live="polite"></p>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <p class="counts"><span id="remaining-count">0</span> remaining · <span id="total-count">0</span> total</p>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+
+      <div id="empty-state" class="empty" hidden>
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <rect x="10" y="8" width="36" height="40" rx="6" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M19 22l4 4 7-8M19 36h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="empty-title"></h2>
+        <p id="empty-text"></p>
+      </div>
+
+      <footer class="card__footer">
+        <button type="button" id="clear-completed" class="btn btn--ghost">Clear completed</button>
+      </footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
